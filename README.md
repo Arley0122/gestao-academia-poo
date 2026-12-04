@@ -52,22 +52,4 @@ Representa as transições de estado da entidade `Cobranca` desde a criação (`
 
 ![Diagrama de Estado da Entidade Cobrança](docs/Diagrama%20de%20Estado%20da%20Entidade%20Cobran%C3%A7a.drawio.png)
 
----
 
-## Implementação de Referência (`src/`)
-
-O código-fonte em `src/` implementa integralmente as regras modeladas nos diagramas em Java 17+ sem dependências externas:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "out" | Out-Null
-$files = Get-ChildItem -Path "src" -Recurse -Filter "*.java" | ForEach-Object { '"' + ($_.FullName -replace '\\','/') + '"' }
-[System.IO.File]::WriteAllLines((Resolve-Path ".").Path + "\sources.txt", $files, [System.Text.UTF8Encoding]::new($false))
-javac -encoding UTF-8 -d "out" "@sources.txt"
-Remove-Item "sources.txt"
-
-# Executar suíte automatizada de verificação
-java -cp "out" br.edu.ifpb.academia.Main --test
-
-# Executar menu interativo no console
-java -cp "out" br.edu.ifpb.academia.Main
-```
